@@ -167,5 +167,18 @@ def create_report():
         return jsonify({'error': 'Failed to save report to database.'}), 500
 
 if __name__ == '__main__':
+    # Startup check for Gemini API Key
+    api_key = os.environ.get("GEMINI_API_KEY")
+    print("====== GUARDIAN AI STARTUP DIAGNOSTIC ======")
+    if api_key:
+        print("STATUS: GEMINI_API_KEY detected successfully.")
+        print("ENGINE: Live Generative AI Agents active.")
+    else:
+        print("STATUS: GEMINI_API_KEY is not set.")
+        print("ENGINE: Local Heuristics Fallback Engine active.")
+        print("TIP: Create a '.env' file in the project folder with:")
+        print("     GEMINI_API_KEY=your_key_here")
+    print("============================================")
+
     port = int(os.environ.get('PORT', 5000))
     app.run(host='0.0.0.0', port=port, debug=True)

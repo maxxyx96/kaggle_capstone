@@ -72,25 +72,40 @@ document.addEventListener('DOMContentLoaded', () => {
     scanInput.addEventListener('input', updateAgentHighlight);
     scanInput.addEventListener('change', updateAgentHighlight);
 
+    const defaultExamples = [
+        "https://secure-chase-update.xyz/login",
+        "billing-alert@gmail.com",
+        "+44-70-1234-5678"
+    ];
+
     // Click on Agent Pills to prefill example input and focus
     agentLink.addEventListener('click', () => {
         if (isScanning) return;
-        scanInput.value = "https://secure-chase-update.xyz/login";
-        updateAgentHighlight();
+        const currentVal = scanInput.value.trim();
+        if (!currentVal || defaultExamples.includes(currentVal)) {
+            scanInput.value = "https://secure-chase-update.xyz/login";
+            updateAgentHighlight();
+        }
         scanInput.focus();
     });
 
     agentEmail.addEventListener('click', () => {
         if (isScanning) return;
-        scanInput.value = "billing-alert@gmail.com";
-        updateAgentHighlight();
+        const currentVal = scanInput.value.trim();
+        if (!currentVal || defaultExamples.includes(currentVal)) {
+            scanInput.value = "billing-alert@gmail.com";
+            updateAgentHighlight();
+        }
         scanInput.focus();
     });
 
     agentPhone.addEventListener('click', () => {
         if (isScanning) return;
-        scanInput.value = "+44-70-1234-5678";
-        updateAgentHighlight();
+        const currentVal = scanInput.value.trim();
+        if (!currentVal || defaultExamples.includes(currentVal)) {
+            scanInput.value = "+44-70-1234-5678";
+            updateAgentHighlight();
+        }
         scanInput.focus();
     });
 
@@ -174,6 +189,10 @@ document.addEventListener('DOMContentLoaded', () => {
             }
 
             const data = await response.json();
+            
+            // Print active scanning engine diagnostic
+            const engine = data.is_simulated ? "Built-in Heuristics Engine" : "Gemini 2.5 Flash";
+            writeConsoleLine(`Security Core: ${engine} active.`, 'info', true);
             
             // We have the data, let's simulate the steps with a slight visual delay
             const steps = data.steps || ['Analyzing threat indices...', 'Evaluating heuristics...'];
