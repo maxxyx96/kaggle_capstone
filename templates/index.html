@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Guardian AI - Multi-Agent Scam Detector</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <div class="stars"></div>
+    <div class="glowing-orb orb-1"></div>
+    <div class="glowing-orb orb-2"></div>
+
+    <div class="app-container">
+        <!-- Header -->
+        <header class="app-header">
+            <div class="logo-area">
+                <div class="logo-icon">
+                    <i data-lucide="shield-alert" class="icon-pulse"></i>
+                </div>
+                <div>
+                    <h1>GUARDIAN <span class="gradient-text">AI</span></h1>
+                    <p class="subtitle">Multi-Agent Fraud & Scam Detection Engine</p>
+                </div>
+            </div>
+            <div class="status-badge">
+                <span class="pulse-dot"></span>
+                <span class="status-text">AI Agents Online</span>
+            </div>
+        </header>
+
+        <!-- Main Grid -->
+        <main class="dashboard-grid">
+            <!-- Search & Input Section -->
+            <section class="glass-card scan-section">
+                <h2>Initiate Scan</h2>
+                <p class="section-desc">Input a URL, email address, or phone number to run an automated risk assessment.</p>
+                
+                <form id="scan-form" class="scan-form">
+                    <div class="input-wrapper">
+                        <i data-lucide="search" class="search-icon"></i>
+                        <input type="text" id="scan-input" placeholder="e.g., security-paypal.xyz, billing-alert@gmail.com, +1-900-555-0199" autocomplete="off" required>
+                        <button type="submit" id="scan-btn">
+                            <span>Analyze</span>
+                            <i data-lucide="arrow-right"></i>
+                        </button>
+                    </div>
+                </form>
+
+                <!-- Agent Selection Indicator -->
+                <div class="agent-routing">
+                    <div class="routing-label">Targeting Specialized Agent:</div>
+                    <div class="agent-cards">
+                        <div class="agent-pill active" id="agent-link">
+                            <i data-lucide="link-2"></i>
+                            <div class="agent-info">
+                                <span class="name">Cortex-Link</span>
+                                <span class="type">Link & Domain Agent</span>
+                            </div>
+                        </div>
+                        <div class="agent-pill" id="agent-email">
+                            <i data-lucide="mail"></i>
+                            <div class="agent-info">
+                                <span class="name">Shield-Mail</span>
+                                <span class="type">Email Phishing Agent</span>
+                            </div>
+                        </div>
+                        <div class="agent-pill" id="agent-phone">
+                            <i data-lucide="phone"></i>
+                            <div class="agent-info">
+                                <span class="name">Signal-Guard</span>
+                                <span class="type">Robocall & VoIP Agent</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Examples Quick Links -->
+                <div class="examples-area">
+                    <span class="examples-label">Try Examples:</span>
+                    <div class="example-tags">
+                        <button class="example-tag" data-value="https://secure-chase-update.xyz/login">Scam Link</button>
+                        <button class="example-tag" data-value="billing-alert@gmail.com">Scam Email</button>
+                        <button class="example-tag" data-value="+44-70-1234-5678">Scam Phone</button>
+                        <button class="example-tag" data-value="https://www.google.com">Safe URL</button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Global Community Feed Section -->
+            <section class="glass-card community-feed-section">
+                <div class="feed-header">
+                    <h2>Community Activity Feed</h2>
+                    <p class="section-desc">Browse real-time threat reports submitted by the community.</p>
+                </div>
+                <div class="feed-tabs">
+                    <button class="feed-tab active" data-type="all">All Activity</button>
+                    <button class="feed-tab" data-type="link"><i data-lucide="link-2"></i> Links</button>
+                    <button class="feed-tab" data-type="email"><i data-lucide="mail"></i> Emails</button>
+                    <button class="feed-tab" data-type="phone"><i data-lucide="phone"></i> Phone Numbers</button>
+                </div>
+                <div class="global-feed-content" id="global-reports-feed">
+                    <!-- Dynamic community reports loaded here -->
+                </div>
+            </section>
+
+            <!-- Console Log (Terminal) -->
+            <section class="glass-card console-section hidden" id="console-card">
+                <div class="console-header">
+                    <div class="console-controls">
+                        <span class="dot red"></span>
+                        <span class="dot yellow"></span>
+                        <span class="dot green"></span>
+                    </div>
+                    <div class="console-title" id="console-title">Agent Thinking Console</div>
+                    <div class="console-spinner" id="console-spinner">
+                        <div class="spinner"></div>
+                    </div>
+                </div>
+                <div class="console-body" id="console-body">
+                    <!-- Steps will print here dynamically -->
+                </div>
+            </section>
+
+            <!-- Verdict & Report Section -->
+            <section class="glass-card result-section hidden" id="result-card">
+                <div class="result-header">
+                    <h2>Analysis Verdict</h2>
+                    <button class="btn-reset" id="btn-reset">
+                        <i data-lucide="refresh-cw"></i> New Scan
+                    </button>
+                </div>
+
+                <div class="result-body">
+                    <!-- Left: Verdict Gauge -->
+                    <div class="verdict-display">
+                        <div class="verdict-badge" id="verdict-badge">
+                            <span class="verdict-label" id="verdict-label">SUSPICIOUS</span>
+                            <span class="verdict-score" id="verdict-score">Confidence: 85%</span>
+                        </div>
+                        <div class="assigned-agent-badge">
+                            <i data-lucide="cpu"></i>
+                            <span id="assigned-agent-name">Cortex-Link</span>
+                        </div>
+                    </div>
+
+                    <!-- Right: Analysis Details -->
+                    <div class="report-details">
+                        <div class="details-group">
+                            <h3><i data-lucide="alert-triangle"></i> Key Risk Findings</h3>
+                            <ul class="findings-list" id="findings-list">
+                                <!-- Populated dynamically -->
+                            </ul>
+                        </div>
+
+                        <div class="details-group">
+                            <h3><i data-lucide="check-shield"></i> Recommended Actions</h3>
+                            <ul class="actions-list" id="actions-list">
+                                <!-- Populated dynamically -->
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            
+            <!-- Community Reports Section -->
+            <div class="community-reports-section">
+                <div class="reports-header-line">
+                    <h3><i data-lucide="users"></i> Community Activity for this Target</h3>
+                </div>
+                <div class="reports-grid">
+                    <!-- Left: List of comments for target -->
+                    <div class="target-reports-card">
+                        <div class="community-reports-feed" id="target-reports-feed">
+                            <p class="no-reports">No community reports submitted for this target yet.</p>
+                        </div>
+                    </div>
+                    
+                    <!-- Right: Report Submission Form -->
+                    <div class="report-form-card">
+                        <h4>Submit your findings:</h4>
+                        <form id="report-form" class="report-form">
+                            <div class="form-group">
+                                <textarea id="report-comment" placeholder="Describe your experience with this target (letters, numbers, common punctuation only)..." rows="3" required></textarea>
+                                <div class="char-counter"><span id="char-count">0</span> / 500</div>
+                            </div>
+                            <div class="form-row">
+                                <div class="verdict-options">
+                                    <label class="option-label">
+                                        <input type="radio" name="report-verdict" value="SCAM" required>
+                                        <span class="custom-radio scam"><i data-lucide="shield-alert"></i> Report SCAM</span>
+                                    </label>
+                                    <label class="option-label">
+                                        <input type="radio" name="report-verdict" value="SAFE" required>
+                                        <span class="custom-radio safe"><i data-lucide="shield-check"></i> Report SAFE</span>
+                                    </label>
+                                </div>
+                                <button type="submit" class="btn-submit-report" id="btn-submit-report">
+                                    <span>Submit Report</span>
+                                    <i data-lucide="send"></i>
+                                </button>
+                            </div>
+                            <div class="form-error hidden" id="report-form-error"></div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <footer class="app-footer">
+            <p>Guardian AI is a multi-agent scam detection portal. Simulated and generative threat analyses are heuristics and should not replace cybersecurity safety practices.</p>
+        </footer>
+    </div>
+
+    <!-- Custom JS -->
+    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+</body>
+</html>

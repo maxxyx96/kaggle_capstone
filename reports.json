@@ -1,0 +1,27 @@
+[
+  {
+    "id": 1,
+    "input_type": "phone",
+    "target": "+6589899999",
+    "verdict": "SCAM",
+    "comment": "Spam call by some unknown telecall",
+    "timestamp": "2026-07-04 16:30:43"
+  },
+  {
+    "id": 2,
+    "input_type": "link",
+    "target": "https://secureupdate.com/login",
+    "verdict": "SCAM",
+    "comment": "Actually i got scammed by an ad in this website",
+    "timestamp": "2026-07-04 16:33:51"
+  },
+  {
+    "id": 3,
+    "input_type": "link",
+    "target": "https://secureupdate.com/login",
+    "verdict": "SCAM",
+    "comment": "Scammed!",
+    "timestamp": "2026-07-04 16:36:50"
+  },
+
+]
